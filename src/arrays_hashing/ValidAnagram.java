@@ -6,7 +6,7 @@
  * Date: 2026-12-22   Assisted: yes (map methods, Integer .equals trap)
  */
 
-package warmups;
+package arrays_hashing;
 
 import java.util.HashMap;
 

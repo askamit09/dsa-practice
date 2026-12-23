@@ -6,7 +6,7 @@
  * Date: 2026-12-22   Assisted: no (2 bug pointers from Claude)
  */
 
-package warmups;
+package arrays_hashing;
 
 import java.util.HashSet;
 
