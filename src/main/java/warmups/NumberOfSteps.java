@@ -9,7 +9,6 @@
 package warmups;
 
 public class NumberOfSteps {
-    class Solution {
         public int numberOfSteps(int num) {
             int steps = 0;
             while(num>0){
@@ -21,5 +20,4 @@ public class NumberOfSteps {
             }
             return steps;
         }
-    }
 }
