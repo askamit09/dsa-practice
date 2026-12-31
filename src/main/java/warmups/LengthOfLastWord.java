@@ -1,26 +1,28 @@
 /*
  * 58. Length of Last Word — https://leetcode.com/problems/length-of-last-word/
- * Pattern:  string traversal from the end
- * Approach: from the last index, skip trailing spaces, then count letters until a space or the start
+ * Pattern:  string traversal (scan from the end)
+ * Approach: walk backwards; skip trailing spaces while len is 0; count letters until the next space
  * Time: O(n)   Space: O(1)
- * Date: 2026-12-08   Assisted: yes (off-by-one: i > 0 vs i >= 0)
+ * First solved: 2026-12-07 (assisted)
+ * Redo: 2026-12-30, passed: own approach; fixed my own errors by running the code
  */
 
 package warmups;
 
 public class LengthOfLastWord {
     public int lengthOfLastWord(String s) {
-        int length = 0;
-        for(int i = s.length()-1; i >= 0; i--){
-            if(length == 0 && s.charAt(i) == ' '){
-                continue;
-            }else if(s.charAt(i) != ' '){
-                length++;
-            }else{
-                return length;
-            }
 
+        int len = 0;
+        for(int i = s.length()-1; i>=0; i--){
+            if(s.charAt(i) == ' ' && len < 1){
+                continue;
+            }else if(s.charAt(i) == ' ' ){
+                return len;
+            } else{
+                len++;
+            }
         }
-        return length;
+        return len;
+
     }
 }
