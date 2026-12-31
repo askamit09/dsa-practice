@@ -1,14 +1,11 @@
 /*
  * 1. Two Sum — https://leetcode.com/problems/two-sum/
- * Pattern:  hashing (complement lookup)
- *
- * twoSumBruteForce: check every pair
- *   Time: O(n²)   Space: O(1)                    Assisted: no
- *
- * twoSum: one pass; for each x, check if (target - x) was seen, then store x → index
- *   Time: O(n)   Space: O(n)                   Assisted: yes (key direction, check-then-put)
- *
- * Date: 2026-12-22
+ * Pattern:  hashing (look up the complement)
+ * Approach: one pass; for each number check whether target − nums[i] is already in the map
+ *           (number → index); if yes return both indexes, else put nums[i] → i
+ * Time: O(n)   Space: O(n)
+ * First solved: 2026-12-22 (brute force alone; HashMap version assisted)
+ * Redo: 2026-12-30, failed: forgot why a map / key vs value; wrote the code alone once the idea was rebuilt
  */
 package arrays_hashing;
 
@@ -32,17 +29,19 @@ public class TwoSum {
     }
 
     public int[] twoSum(int[] nums, int target) {
-        int[] out = {0, 1};
+        int[] res = new int[2];
         HashMap<Integer, Integer> map = new HashMap<>();
-        for (int i = 0; i < nums.length; i++) {
-            if (map.containsKey(target - nums[i])) {
-                out[0] = map.get(target - nums[i]);
-                out[1] = i;
-            } else {
+
+        for(int i = 0; i<nums.length; i++){
+            if(map.containsKey(target-nums[i])){
+                res[0] = i;
+                res[1] = map.get(target-nums[i]);
+                return res;
+            }else{
                 map.put(nums[i], i);
             }
         }
-        return out;
+        return res;
     }
 }
 

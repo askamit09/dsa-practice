@@ -28,10 +28,10 @@ public class TopKFrequentElements {
                 }
             }
             List<Map.Entry<Integer, Integer>> pairs = new ArrayList<>(map.entrySet());
-            System.out.println("before sort: " + pairs);
+//            System.out.println("before sort: " + pairs);
             pairs.sort((a, b) -> {
-                System.out.println("comparing " + a + " and " + b + " → " + (b.getValue() - a.getValue()));
-                return b.getValue() - a.getValue();
+//            System.out.println("comparing " + a + " and " + b + " → " + (b.getValue() - a.getValue()));
+            return b.getValue() - a.getValue();
             });
 
             for (int i = 0; i < k; i++) {
